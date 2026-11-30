@@ -39,3 +39,13 @@ GitHub Pages 前端 + 共用 Supabase 專案中的獨立資料 Schema。
 - 不得將 `service_role`、Secret Key、資料庫密碼或個人存取權杖放入前端、GitHub 或 `config.js`。
 - 管理者權限只存在於 Supabase `app_metadata`，並由資料庫 RLS 與 RPC 再次驗證。
 - 本後台為唯讀查詢，不提供會員資料編輯或刪除功能。
+
+## 題庫分類與資料隔離
+
+- **綜合題庫：** 原有 300 題，使用 `sixsigma.user_state` 保存作答、錯題與測驗紀錄。
+- **期末考題庫：** 新增 200 題 DMAIC 題庫，題目資料位於 `final-exam-bank.js`，獨立頁籤為「期末考題庫（200題）」。
+- **作答紀錄隔離：** 期末考題庫使用 `sixsigma.final_exam_state`，透過 `ssgb_cloud_get_final_exam_state` 與 `ssgb_cloud_save_final_exam_state` 同步；不與綜合題庫混用。
+- **管理者查詢：** 管理後台分別顯示綜合題庫與期末考題庫作答統計。
+- **期末考題庫答案註記：** 原始文件第 121、131、141 題沒有標準答案文字，題庫保留未提供答案狀態，不列入正確率計算。
+
+部署時請確認 `index.html` 與 `final-exam-bank.js` 位於同一個 GitHub Pages 根目錄。
