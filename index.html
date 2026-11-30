@@ -11,9 +11,9 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.pill{display:inline-block;padding:3px 10px;border-radius:20px;background:var(--teal2);color:#07636a;font-size:12px}.qtext{font-size:20px;font-weight:750;margin:15px 0}.answers{display:grid;gap:9px;margin:14px 0}.choice{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}.choice:hover{border-color:var(--teal)}.choice.selected{border:2px solid var(--teal);background:var(--teal2);padding:11px}.choice.right{border:2px solid #27814f;background:#effaf3;padding:11px}.choice.wrong{border:2px solid #bd514a;background:#fff3f1;padding:11px}.letter{font-weight:800;color:var(--teal);min-width:23px}.feedback{padding:14px;border:1px solid var(--line);border-radius:10px;background:#f7fafc;margin-top:14px}.feedback.good{border-color:#9bd4b1;background:#f0faf3}.feedback.bad{border-color:#efb5ac;background:#fff5f2}.feedback h3{margin:0 0 7px;font-size:16px}.formula{white-space:pre-wrap;background:#10283f;color:#e9f5f8;padding:12px;border-radius:9px;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.progressline{height:8px;background:#e8edf1;border-radius:20px;overflow:hidden;margin:12px 0}.progressline i{height:100%;display:block;background:var(--teal)}.hidden{display:none!important}.notice{background:#f3f7fa;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:13px;color:var(--muted)}.resultrow{padding:10px 0;border-bottom:1px solid var(--line)}.resultrow:last-child{border:0}.formula-card{padding:13px;border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff}.formula-card b{display:block;margin-bottom:5px}.formula-card code{display:block;white-space:pre-wrap;background:#f2f6f8;padding:8px;border-radius:7px;margin:7px 0}.empty{text-align:center;padding:30px;color:var(--muted)}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.qtext{font-size:18px}.top{padding:18px}.shell{padding:0 12px 30px}.brand{font-size:20px}}
 </style></head><body><div class="app">
-<header class="top"><div class="topline"><div><div class="brand">六標準差綠帶互動題庫</div><div class="subtitle">Six Sigma Green Belt｜學習、練習、模擬測驗與錯題複習</div></div><div class="subtitle">題庫版本 1.2｜綜合題庫 300 題＋期末考題庫 200 題｜繁體中文</div></div>
+<header class="top"><div class="topline"><div><div class="brand">六標準差綠帶互動題庫</div><div class="subtitle">Six Sigma Green Belt｜學習、練習、模擬測驗與錯題複習</div></div><div class="subtitle">題庫版本 1.3｜綜合題庫 300 題＋期末考題庫 200 題｜繁體中文</div></div>
 <nav class="topnav" id="nav">
-<button class="navbtn active" data-view="home">首頁總覽</button><button class="navbtn" data-view="practice">單元練習</button><button class="navbtn" data-view="exam">模擬測驗</button><button class="navbtn" data-view="wrong">錯題複習</button><button class="navbtn" data-view="formula">公式與工具</button><button class="navbtn" data-view="finalExam">期末考題庫（200題）</button>
+<button class="navbtn active" data-view="home">首頁總覽</button><button class="navbtn" data-view="practice">綜合題庫（300題）</button><button class="navbtn" data-view="finalExam">期末考題庫（200題）</button><button class="navbtn" data-view="wrong">錯題複習</button><button class="navbtn" data-view="formula">公式與工具</button>
 </nav></header>
 <main class="shell">
 <section class="panel" id="cloudAccountPanel" style="margin-bottom:16px">
@@ -43,20 +43,22 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
 </section>
 
 <section class="view active" id="home">
-<div class="stats"><div class="stat"><strong id="sTotal">300</strong><span>題庫總題數</span></div><div class="stat"><strong id="sDone">0</strong><span>累計作答題數</span></div><div class="stat"><strong id="sRate">—</strong><span>累計正確率</span></div><div class="stat"><strong id="sWrong">0</strong><span>待複習錯題</span></div></div>
-<div class="panel"><h2 class="section-title">學習進度</h2><div id="unitCards" class="cards"></div></div>
+<div class="stats"><div class="stat"><strong id="sTotal">500</strong><span>題庫總題數</span></div><div class="stat"><strong id="sDone">0</strong><span>綜合題庫累計作答</span></div><div class="stat"><strong id="sRate">—</strong><span>綜合題庫正確率</span></div><div class="stat"><strong id="sWrong">0</strong><span>綜合題庫待複習錯題</span></div></div>
+<div class="panel"><h2 class="section-title">題庫總覽｜選擇題庫</h2><div id="bankOverview" class="cards"><button class="unitcard" data-bank-target="practice"><b>綜合題庫</b><small>300 題｜單元練習與模擬測驗</small></button><button class="unitcard" data-bank-target="finalExam"><b>期末考題庫</b><small>200 題｜DMAIC 五階段獨立練習</small></button></div></div>
+<div class="panel"><h2 class="section-title">綜合題庫學習進度</h2><div id="unitCards" class="cards"></div></div>
 <div class="panel"><h2 class="section-title">使用方式</h2><div class="notice">單元練習可選單元與題數，作答後立即批改並顯示解析；模擬測驗於交卷後統一公布成績與逐題解析；答錯題目自動加入錯題庫，錯題答對後自動移出。登入後作答紀錄、錯題及模擬測驗成績會自動同步至個人雲端帳號；未登入時保存在本機。</div></div>
 </section>
 <section class="view" id="practice">
-<div class="panel"><h2 class="section-title">單元練習設定</h2><div class="row">
+<div class="panel"><h2 class="section-title">綜合題庫｜單元練習</h2><div class="row">
 <div class="field grow"><label>選擇單元</label><select id="pCategory"></select></div>
 <div class="field"><label>每次練習題數</label><select id="pCount"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></div>
 <div class="field"><label>出題方式</label><select id="pOrder"><option value="random">隨機抽題</option><option value="sequence">依題號順序</option></select></div>
 <button class="btn primary" id="startPractice">開始練習</button></div></div>
 <div id="practiceArea" class="panel hidden"><div class="qtop"><span id="pCounter"></span><span id="pCategoryTag" class="pill"></span></div><div class="progressline"><i id="pProgress"></i></div><div id="pQuestion" class="qtext"></div><div id="pOptions" class="answers"></div><div id="pFeedback"></div><div class="actions"><button class="btn primary" id="pCheck">送出答案</button><button class="btn dark hidden" id="pNext">下一題</button><button class="btn" id="pExit">返回練習設定</button></div></div>
 <div id="practiceFinish" class="panel hidden"></div>
-</section>
-<section class="view" id="exam">
+
+<div class="panel"><h2 class="section-title">綜合題庫｜模擬測驗</h2><p class="muted">模擬測驗題目取自綜合題庫 300 題。</p></div>
+
 <div class="panel"><h2 class="section-title">模擬測驗設定</h2><div class="row">
 <div class="field"><label>測驗題數</label><select id="eCount"><option>30</option><option>50</option><option selected>100</option><option>110</option></select></div>
 <div class="field"><label>作答時間</label><select id="eMinutes"><option value="60">60 分鐘</option><option value="90">90 分鐘</option><option selected value="180">180 分鐘</option><option value="240">240 分鐘</option></select></div>
@@ -64,7 +66,9 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
 <button class="btn primary" id="startExam">開始模擬測驗</button></div><p class="muted">此為本題庫自訂模擬測驗設定，題數與時間可調整；不代表任何單一認證機構的正式考試配置。</p></div>
 <div id="examArea" class="panel hidden"><div class="qtop"><span id="eCounter"></span><span class="pill" id="eTimer">剩餘時間 180:00</span></div><div class="progressline"><i id="eProgress"></i></div><div id="eQuestion" class="qtext"></div><div id="eOptions" class="answers"></div><div class="actions"><button class="btn" id="ePrev">上一題</button><button class="btn" id="eNext">下一題</button><button class="btn primary" id="eSubmit">交卷並批改</button></div></div>
 <div id="examResult" class="panel hidden"></div>
+
 </section>
+
 <section class="view" id="wrong">
 <div class="panel"><div class="row"><div class="grow"><h2 class="section-title" style="margin:0">錯題複習</h2><div class="muted">答錯自動收錄；重新作答正確後自動從錯題庫移除。</div></div><button class="btn primary" id="startWrong">開始錯題練習</button></div><div id="wrongList"></div></div>
 <div id="wrongArea" class="panel hidden"><div class="qtop"><span id="wCounter"></span><span class="pill">錯題複習</span></div><div id="wQuestion" class="qtext"></div><div id="wOptions" class="answers"></div><div id="wFeedback"></div><div class="actions"><button class="btn primary" id="wCheck">送出答案</button><button class="btn dark hidden" id="wNext">下一題</button></div></div>
@@ -86,7 +90,6 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
       <div class="field"><label>排序</label><select id="feOrder"><option value="random">隨機抽題</option><option value="sequence">依題號順序</option></select></div>
       <button class="btn primary" id="feStart">開始期末考題庫</button>
     </div>
-    <p class="muted">原始檔第 121、131、141 題未提供標準答案，這三題會保存作答紀錄，但不列入正確率計算。</p>
   </div>
   <div id="feArea" class="panel hidden">
     <div class="qtop"><span id="feCounter"></span><span class="pill" id="feTag">期末考題庫</span></div>
@@ -121,9 +124,10 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function nav(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===view));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="home")home();if(view==="wrong")renderWrongList()}
 document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>nav(b.dataset.view));
 function populate(){CATS.forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("pCategory").appendChild(o)})}
-function home(){let vals=Object.values(state.answers),done=vals.length,correct=vals.filter(x=>x.correct).length;$("sTotal").textContent=BANK.length;$("sDone").textContent=done;$("sRate").textContent=done?Math.round(correct/done*100)+"%":"—";$("sWrong").textContent=state.wrong.length;
+function home(){let vals=Object.values(state.answers),done=vals.length,correct=vals.filter(x=>x.correct).length;$("sTotal").textContent=BANK.length+FINAL_EXAM_BANK.length;$("sDone").textContent=done;$("sRate").textContent=done?Math.round(correct/done*100)+"%":"—";$("sWrong").textContent=state.wrong.length;
+$("bankOverview").querySelectorAll("[data-bank-target]").forEach(b=>b.onclick=()=>nav(b.dataset.bankTarget));
 $("unitCards").innerHTML=CATS.map(c=>{let qs=BANK.filter(q=>q.category===c),n=qs.filter(q=>state.answers[q.id]).length;return `<button class="unitcard" data-cat="${c.replace(/"/g,"&quot;")}"><b>${c}</b><small>${n} / ${qs.length} 題已作答</small><div class="track"><i style="width:${n/qs.length*100}%"></i></div></button>`}).join("");
-document.querySelectorAll(".unitcard").forEach(b=>b.onclick=()=>{$("pCategory").value=b.dataset.cat;nav("practice")})}
+document.querySelectorAll("#unitCards .unitcard").forEach(b=>b.onclick=()=>{$("pCategory").value=b.dataset.cat;nav("practice")})}
 function mix(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function showOpts(container,q,selected,locked=false){container.innerHTML="";q.options.forEach((o,i)=>{let b=document.createElement("button");b.className="choice"+(selected===i?" selected":"");b.innerHTML=`<span class="letter">${"ABCD"[i]}.</span><span>${esc(o)}</span>`;b.disabled=locked;b.onclick=()=>{selected=i;container.querySelectorAll(".choice").forEach((x,j)=>x.classList.toggle("selected",j===i));container.dataset.selected=i};container.appendChild(b)});container.dataset.selected=selected===null?"":selected}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -272,6 +276,8 @@ populate();buildFormulas();home();
     finalExamKey=user?`ssgb_final_exam_v1_user_${user.id}`:"ssgb_final_exam_v1";
     try{const saved=JSON.parse(localStorage.getItem(finalExamKey)||"null");finalExamState=saved?{answers:{},wrong:[],examHistory:[],...saved}:{answers:{},wrong:[],examHistory:[]};}
     catch(e){finalExamState={answers:{},wrong:[],examHistory:[]};}
+    [121,131,141].forEach(id=>{if(finalExamState.answers[id])finalExamState.answers[id].correct=null;});
+    finalExamState.wrong=finalExamState.wrong.filter(id=>![121,131,141].includes(Number(id)));
     renderFinalExamHome();
   }
   function saveFinalExamLocal(){
@@ -300,6 +306,8 @@ populate();buildFormulas();home();
     const {data,error}=await client.rpc("ssgb_cloud_get_final_exam_state");if(error)throw error;
     const remote=data||{answers:{},wrong:[],exam_history:[]};
     finalExamState=mergeFinalExam(finalExamState,{answers:remote.answers||{},wrong:remote.wrong||[],examHistory:remote.exam_history||[]});
+    [121,131,141].forEach(id=>{if(finalExamState.answers[id])finalExamState.answers[id].correct=null;});
+    finalExamState.wrong=finalExamState.wrong.filter(id=>![121,131,141].includes(Number(id)));
     localStorage.setItem(finalExamKey,JSON.stringify(finalExamState));
     await pushFinalExamState();
     renderFinalExamHome();
@@ -323,7 +331,7 @@ populate();buildFormulas();home();
     $("feCheck").classList.toggle("hidden",feMode!=="practice"||feLocked);
     $("feNext").classList.toggle("hidden",feMode==="practice"?!feLocked:feAt===feSet.length-1);
     $("feSubmit").classList.toggle("hidden",feMode!=="exam");
-    if(feMode==="exam")$("feFeedback").innerHTML=q.answer===null?'<div class="notice">本題原始檔未提供標準答案，將保存作答但不列入正確率。</div>':"";
+    if(feMode==="exam")$("feFeedback").innerHTML="";
   }
   function feRecord(q,choice){
     const correct=q.answer===null?null:choice===q.answer;
@@ -334,7 +342,7 @@ populate();buildFormulas();home();
     return correct;
   }
   function feFeedback(q,choice){
-    if(q.answer===null)return `<div class="feedback"><h3>本題不列入正確率</h3><div>原始檔未提供標準答案；已記錄你的選擇。${esc(q.explanation||"")}</div></div>`;
+    if(q.answer===null)return `<div class="feedback"><h3>已記錄作答</h3><div>本題不提供標準答案及解析。</div></div>`;
     const ok=choice===q.answer;
     return `<div class="feedback ${ok?"good":"bad"}"><h3>${ok?"答對了":"答錯了"}｜正確答案：${"ABCD"[q.answer]}．${esc(q.options[q.answer])}</h3><div>${esc(q.explanation||"")}</div></div>`;
   }
@@ -375,7 +383,7 @@ populate();buildFormulas();home();
     finalExamState.examHistory.push({date:new Date().toISOString(),total:feSet.length,scored:scored.length,correct,pct});
     saveFinalExamLocal();
     $("feArea").classList.add("hidden");$("feResult").classList.remove("hidden");
-    $("feResult").innerHTML=`<h2 class="section-title">期末考模擬測驗結果</h2><div class="stats"><div class="stat"><strong>${feSet.length}</strong><span>作答題數</span></div><div class="stat"><strong>${correct}</strong><span>答對題數</span></div><div class="stat"><strong>${scored.length}</strong><span>計分題數</span></div><div class="stat"><strong>${pct}%</strong><span>計分題正確率</span></div></div><p class="muted">未提供標準答案的題目不列入計分。作答紀錄與模擬測驗成績已獨立保存。</p><div>${feSet.map(q=>{const c=feChoices[q.id],ok=q.answer!==null&&c===q.answer;return `<div style="border-top:1px solid var(--line);padding:9px 0"><b>第 ${q.id} 題</b>｜${q.answer===null?"未提供標準答案":ok?"答對":"答錯"}<div>${esc(q.question)}</div><div class="muted">${q.answer===null?"原檔未提供標準答案":("正確答案："+ "ABCD"[q.answer]+"．"+esc(q.options[q.answer]))}</div><div class="muted">${esc(q.explanation||"")}</div></div>`}).join("")}</div>`;
+    $("feResult").innerHTML=`<h2 class="section-title">期末考模擬測驗結果</h2><div class="stats"><div class="stat"><strong>${feSet.length}</strong><span>作答題數</span></div><div class="stat"><strong>${correct}</strong><span>答對題數</span></div><div class="stat"><strong>${scored.length}</strong><span>計分題數</span></div><div class="stat"><strong>${pct}%</strong><span>計分題正確率</span></div></div><p class="muted">未提供標準答案的題目不列入計分。作答紀錄與模擬測驗成績已獨立保存。</p><div>${feSet.map(q=>{const c=feChoices[q.id],ok=q.answer!==null&&c===q.answer;return `<div style="border-top:1px solid var(--line);padding:9px 0"><b>第 ${q.id} 題</b>｜${q.answer===null?"未提供標準答案":ok?"答對":"答錯"}<div>${esc(q.question)}</div><div class="muted">${q.answer===null?"原檔未提供標準答案":("正確答案："+ "ABCD"[q.answer]+"．"+esc(q.options[q.answer]))}</div><div class="muted">${q.answer===null?"":esc(q.explanation||"")}</div></div>`}).join("")}</div>`;
     renderFinalExamHome();
   };
   $("feExit").onclick=()=>{$("feArea").classList.add("hidden");$("feResult").classList.add("hidden");};
