@@ -44,13 +44,11 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
 
 <section class="view active" id="home">
 <div class="panel"><h2 class="section-title">我的學習總覽</h2><div class="muted">以下資料僅顯示目前登入帳號的個人作答紀錄；未登入時顯示本裝置的本機紀錄。</div><h3>綜合題庫（300 題）</h3><div class="stats" id="homeCompStats"></div><h3 style="margin-top:18px">綜合題庫學習進度</h3><div id="homeCompProgress" class="cards"></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>期末考題庫（200 題）</h3><div class="stats" id="homeFinalExamStats"></div><h3 style="margin-top:18px">期末考題庫學習進度</h3><div id="homeFinalExamProgress" class="cards"></div></div>
-<div class="panel"><h2 class="section-title">題庫總覽｜選擇題庫</h2><div id="bankOverview" class="cards"><button class="unitcard" data-bank-target="practice"><b>綜合題庫</b><small>300 題｜單元練習與模擬測驗</small></button><button class="unitcard" data-bank-target="finalExam"><b>期末考題庫</b><small>200 題｜DMAIC 五階段獨立練習</small></button></div></div>
-
-<div class="panel"><h2 class="section-title">使用方式</h2><div class="notice">單元練習可選單元與題數，作答後立即批改並顯示解析；模擬測驗於交卷後統一公布成績與逐題解析；答錯題目自動加入錯題庫，錯題答對後自動移出。登入後作答紀錄、錯題及模擬測驗成績會自動同步至個人雲端帳號；未登入時保存在本機。</div></div>
+<div class="panel"><h2 class="section-title">首頁使用說明</h2><div class="notice">本頁顯示目前登入帳號的個人學習總覽，包含綜合題庫與期末考題庫的作答題數、正確率、錯題數及各單元進度。請由上方導覽列進入對應題庫練習；登入後個人作答紀錄會同步至雲端，未登入時保存在目前裝置。</div></div>
 </section>
 <section class="view" id="practice">
 <div class="panel"><h2 class="section-title">綜合題庫學習總覽</h2><div class="stats" id="compStats"></div><h3>各單元學習進度</h3><div id="unitCards" class="cards"></div></div>
-<div class="panel"><h2 class="section-title">綜合題庫｜單元練習</h2><div class="row">
+<div class="panel"><h2 class="section-title">綜合題庫使用說明</h2><div class="notice">綜合題庫共 300 題，包含 10 個單元。可選擇單元、每次練習題數及出題順序；每題作答後立即批改並顯示正確答案與解析。模擬測驗可設定題數及作答時間，交卷後統一顯示成績與逐題解析。答錯題目會加入綜合題庫錯題紀錄，重新答對後自動移除。</div></div><div class="panel"><h2 class="section-title">綜合題庫｜單元練習</h2><div class="row">
 <div class="field grow"><label>選擇單元</label><select id="pCategory"></select></div>
 <div class="field"><label>每次練習題數</label><select id="pCount"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></div>
 <div class="field"><label>出題方式</label><select id="pOrder"><option value="random">隨機抽題</option><option value="sequence">依題號順序</option></select></div>
@@ -71,7 +69,7 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
 </section>
 
 <section class="view" id="wrong">
-<div class="panel"><div class="row"><div class="grow"><h2 class="section-title" style="margin:0">錯題複習</h2><div class="muted">答錯自動收錄；重新作答正確後自動從錯題庫移除。</div></div><button class="btn primary" id="startWrong">開始錯題練習</button></div><div id="wrongList"></div></div>
+<div class="panel"><h2 class="section-title">錯題複習使用說明</h2><div class="notice">本區集中整理作答錯誤的題目，並依原所屬題庫分別保留紀錄。開始練習後可重新作答；答對的題目會自動從對應題庫的錯題紀錄移除。錯題複習不會將綜合題庫與期末考題庫的學習紀錄合併。</div></div><div class="panel"><div class="row"><div class="grow"><h2 class="section-title" style="margin:0">錯題複習</h2><div class="muted">答錯自動收錄；重新作答正確後自動從錯題庫移除。</div></div><button class="btn primary" id="startWrong">開始錯題練習</button></div><div id="wrongList"></div></div>
 <div id="wrongArea" class="panel hidden"><div class="qtop"><span id="wCounter"></span><span class="pill">錯題複習</span></div><div id="wQuestion" class="qtext"></div><div id="wOptions" class="answers"></div><div id="wFeedback"></div><div class="actions"><button class="btn primary" id="wCheck">送出答案</button><button class="btn dark hidden" id="wNext">下一題</button></div></div>
 </section>
 <section class="view" id="formula"><div class="panel"><h2 class="section-title">公式與工具說明</h2><p class="muted">依題庫出現的公式整理。此區提供公式、符號意義及使用時機，不設置單題公式計算測驗。</p><div id="formulaList"></div></div></section>
@@ -84,6 +82,7 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
       <span class="pill">DMAIC 五階段</span>
     </div>
     <div class="stats" id="feStats" style="margin-top:14px"></div>
+    <div class="notice" style="margin-top:12px">期末考題庫共 200 題，依 DMAIC 五階段分類。可選擇全部題目或指定階段，設定逐題練習（立即批改與解析）或模擬測驗（交卷後統一批改），並調整題數及排序。此題庫的作答紀錄、學習進度與錯題獨立保存，不與綜合題庫混合。</div>
     <div class="row" style="margin-top:12px">
       <div class="field grow"><label>出題範圍</label><select id="fePhase"><option value="all">全部五階段</option><option value="定義">定義 Define（1–40）</option><option value="量測">量測 Measure（41–80）</option><option value="分析">分析 Analyze（81–120）</option><option value="改善">改善 Improve（121–160）</option><option value="管制">管制 Control（161–200）</option></select></div>
       <div class="field"><label>作答模式</label><select id="feMode"><option value="practice">逐題練習（立即解析）</option><option value="exam">模擬測驗（交卷批改）</option></select></div>
@@ -131,8 +130,7 @@ function home(){
   const statsHtml=`<div class="stat"><strong>${BANK.length}</strong><span>綜合題庫總題數</span></div><div class="stat"><strong>${done}</strong><span>已作答題數</span></div><div class="stat"><strong>${rate}</strong><span>已評分題目正確率</span></div><div class="stat"><strong>${state.wrong.length}</strong><span>綜合題庫錯題數</span></div>`;
   if($("homeCompStats"))$("homeCompStats").innerHTML=statsHtml;
   if($("compStats"))$("compStats").innerHTML=statsHtml;
-  $("bankOverview").querySelectorAll("[data-bank-target]").forEach(btn=>btn.onclick=()=>nav(btn.dataset.bankTarget));
-  const progress=CATS.map(cat=>{const qs=BANK.filter(q=>q.category===cat),n=qs.filter(q=>state.answers[q.id]).length;return `<button class="unitcard" data-cat="${esc(cat)}"><b>${esc(cat)}</b><small>${n} / ${qs.length} 題已作答</small><div class="track"><i style="width:${n/qs.length*100}%"></i></div></button>`;}).join("");
+    const progress=CATS.map(cat=>{const qs=BANK.filter(q=>q.category===cat),n=qs.filter(q=>state.answers[q.id]).length;return `<button class="unitcard" data-cat="${esc(cat)}"><b>${esc(cat)}</b><small>${n} / ${qs.length} 題已作答</small><div class="track"><i style="width:${n/qs.length*100}%"></i></div></button>`;}).join("");
   if($("homeCompProgress"))$("homeCompProgress").innerHTML=progress;
   if($("unitCards"))$("unitCards").innerHTML=progress;
   document.querySelectorAll("#unitCards .unitcard").forEach(btn=>btn.onclick=()=>{$("pCategory").value=CATS.find(cat=>cat===btn.dataset.cat)||"all";nav("practice")});
