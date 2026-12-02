@@ -43,12 +43,13 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
 </section>
 
 <section class="view active" id="home">
-<div class="panel"><h2 class="section-title">我的學習總覽</h2><div class="muted">以下資料僅顯示目前登入帳號的個人作答紀錄；未登入時顯示本裝置的本機紀錄。</div><h3>綜合題庫（300 題）</h3><div class="stats" id="homeCompStats"></div><h3 style="margin-top:18px">綜合題庫學習進度</h3><div id="homeCompProgress" class="cards"></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>期末考題庫（200 題）</h3><div class="stats" id="homeFinalExamStats"></div><h3 style="margin-top:18px">期末考題庫學習進度</h3><div id="homeFinalExamProgress" class="cards"></div></div>
 <div class="panel"><h2 class="section-title">首頁使用說明</h2><div class="notice">本頁顯示目前登入帳號的個人學習總覽，包含綜合題庫與期末考題庫的作答題數、正確率、錯題數及各單元進度。請由上方導覽列進入對應題庫練習；登入後個人作答紀錄會同步至雲端，未登入時保存在目前裝置。</div></div>
+<div class="panel"><h2 class="section-title">我的學習總覽</h2><div class="muted">以下資料僅顯示目前登入帳號的個人作答紀錄；未登入時顯示本裝置的本機紀錄。</div><h3>綜合題庫（300 題）</h3><div class="stats" id="homeCompStats"></div><h3 style="margin-top:18px">綜合題庫學習進度</h3><div id="homeCompProgress" class="cards"></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>期末考題庫（200 題）</h3><div class="stats" id="homeFinalExamStats"></div><h3 style="margin-top:18px">期末考題庫學習進度</h3><div id="homeFinalExamProgress" class="cards"></div></div>
 </section>
 <section class="view" id="practice">
+<div class="panel"><h2 class="section-title">綜合題庫使用說明</h2><div class="notice">綜合題庫共 300 題，包含 10 個單元。可選擇單元、每次練習題數及出題順序；每題作答後立即批改並顯示正確答案與解析。模擬測驗可設定題數及作答時間，交卷後統一顯示成績與逐題解析。答錯題目會加入綜合題庫錯題紀錄，重新答對後自動移除。</div></div>
 <div class="panel"><h2 class="section-title">綜合題庫學習總覽</h2><div class="stats" id="compStats"></div><h3>各單元學習進度</h3><div id="unitCards" class="cards"></div></div>
-<div class="panel"><h2 class="section-title">綜合題庫使用說明</h2><div class="notice">綜合題庫共 300 題，包含 10 個單元。可選擇單元、每次練習題數及出題順序；每題作答後立即批改並顯示正確答案與解析。模擬測驗可設定題數及作答時間，交卷後統一顯示成績與逐題解析。答錯題目會加入綜合題庫錯題紀錄，重新答對後自動移除。</div></div><div class="panel"><h2 class="section-title">綜合題庫｜單元練習</h2><div class="row">
+<div class="panel"><h2 class="section-title">綜合題庫｜單元練習</h2><div class="row">
 <div class="field grow"><label>選擇單元</label><select id="pCategory"></select></div>
 <div class="field"><label>每次練習題數</label><select id="pCount"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></div>
 <div class="field"><label>出題方式</label><select id="pOrder"><option value="random">隨機抽題</option><option value="sequence">依題號順序</option></select></div>
@@ -81,8 +82,9 @@ button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{back
       <div class="muted">獨立題庫：不併入綜合題庫 300 題、不共用作答進度與錯題紀錄。</div></div>
       <span class="pill">DMAIC 五階段</span>
     </div>
-    <div class="stats" id="feStats" style="margin-top:14px"></div>
     <div class="notice" style="margin-top:12px">期末考題庫共 200 題，依 DMAIC 五階段分類。可選擇全部題目或指定階段，設定逐題練習（立即批改與解析）或模擬測驗（交卷後統一批改），並調整題數及排序。此題庫的作答紀錄、學習進度與錯題獨立保存，不與綜合題庫混合。</div>
+    <div class="stats" id="feStats" style="margin-top:14px"></div>
+    
     <div class="row" style="margin-top:12px">
       <div class="field grow"><label>出題範圍</label><select id="fePhase"><option value="all">全部五階段</option><option value="定義">定義 Define（1–40）</option><option value="量測">量測 Measure（41–80）</option><option value="分析">分析 Analyze（81–120）</option><option value="改善">改善 Improve（121–160）</option><option value="管制">管制 Control（161–200）</option></select></div>
       <div class="field"><label>作答模式</label><select id="feMode"><option value="practice">逐題練習（立即解析）</option><option value="exam">模擬測驗（交卷批改）</option></select></div>
